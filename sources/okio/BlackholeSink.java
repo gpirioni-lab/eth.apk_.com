@@ -1,0 +1,21 @@
+package okio;
+
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: Okio.kt */
+final class BlackholeSink implements Sink {
+    public void close() {
+    }
+
+    public void flush() {
+    }
+
+    public void write(Buffer buffer, long j) {
+        Intrinsics.checkNotNullParameter(buffer, "source");
+        buffer.skip(j);
+    }
+
+    public Timeout timeout() {
+        return Timeout.NONE;
+    }
+}

@@ -1,0 +1,24 @@
+package androidx.camera.view.internal.compat.quirk;
+
+import android.os.Build;
+import androidx.camera.core.impl.Quirk;
+
+public class SurfaceViewStretchedQuirk implements Quirk {
+    static boolean load() {
+        return isSamsungFold2OrFold3() || isOppoFoldable();
+    }
+
+    private static boolean isSamsungFold2OrFold3() {
+        if ("SAMSUNG".equalsIgnoreCase(Build.MANUFACTURER)) {
+            String str = Build.DEVICE;
+            if ("F2Q".equalsIgnoreCase(str) || "Q2Q".equalsIgnoreCase(str)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isOppoFoldable() {
+        return "OPPO".equalsIgnoreCase(Build.MANUFACTURER) && "OP4E75L1".equalsIgnoreCase(Build.DEVICE);
+    }
+}

@@ -1,0 +1,71 @@
+package com.facebook.soloader;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.StrictMode;
+import android.util.Log;
+import java.io.File;
+
+public class ApplicationSoSource extends SoSource {
+    private Context applicationContext;
+    private int flags;
+    private DirectorySoSource soSource;
+
+    public ApplicationSoSource(Context context, int i) {
+        Context applicationContext2 = context.getApplicationContext();
+        this.applicationContext = applicationContext2;
+        if (applicationContext2 == null) {
+            Log.w("SoLoader", "context.getApplicationContext returned null, holding reference to original context.ApplicationSoSource fallbacks to: " + context.getApplicationInfo().nativeLibraryDir);
+            this.applicationContext = context;
+        }
+        this.flags = i;
+        this.soSource = new DirectorySoSource(new File(this.applicationContext.getApplicationInfo().nativeLibraryDir), i);
+    }
+
+    public boolean checkAndMaybeUpdate() {
+        File file = this.soSource.soDirectory;
+        Context updatedContext = getUpdatedContext();
+        File nativeLibDirFromContext = getNativeLibDirFromContext(updatedContext);
+        if (file.equals(nativeLibDirFromContext)) {
+            return false;
+        }
+        Log.d("SoLoader", "Native library directory updated from " + file + " to " + nativeLibDirFromContext);
+        int i = this.flags | 1;
+        this.flags = i;
+        DirectorySoSource directorySoSource = new DirectorySoSource(nativeLibDirFromContext, i);
+        this.soSource = directorySoSource;
+        directorySoSource.prepare(this.flags);
+        this.applicationContext = updatedContext;
+        return true;
+    }
+
+    public Context getUpdatedContext() {
+        try {
+            Context context = this.applicationContext;
+            return context.createPackageContext(context.getPackageName(), 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static File getNativeLibDirFromContext(Context context) {
+        return new File(context.getApplicationInfo().nativeLibraryDir);
+    }
+
+    public int loadLibrary(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        return this.soSource.loadLibrary(str, i, threadPolicy);
+    }
+
+    public File unpackLibrary(String str) {
+        return this.soSource.unpackLibrary(str);
+    }
+
+    /* access modifiers changed from: protected */
+    public void prepare(int i) {
+        this.soSource.prepare(i);
+    }
+
+    public String toString() {
+        return this.soSource.toString();
+    }
+}

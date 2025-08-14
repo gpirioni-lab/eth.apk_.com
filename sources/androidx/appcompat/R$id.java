@@ -1,0 +1,47 @@
+package androidx.appcompat;
+
+public abstract class R$id {
+    public static int action_bar = 2131296315;
+    public static int action_bar_activity_content = 2131296316;
+    public static int action_bar_container = 2131296317;
+    public static int action_bar_root = 2131296318;
+    public static int action_bar_subtitle = 2131296320;
+    public static int action_bar_title = 2131296321;
+    public static int action_context_bar = 2131296323;
+    public static int action_menu_presenter = 2131296327;
+    public static int action_mode_bar_stub = 2131296329;
+    public static int action_mode_close_button = 2131296330;
+    public static int alertTitle = 2131296337;
+    public static int buttonPanel = 2131296369;
+    public static int content = 2131296397;
+    public static int contentPanel = 2131296398;
+    public static int custom = 2131296403;
+    public static int customPanel = 2131296404;
+    public static int decor_content_parent = 2131296410;
+    public static int edit_query = 2131296437;
+    public static int group_divider = 2131296479;
+    public static int message = 2131296561;
+    public static int parentPanel = 2131296616;
+    public static int scrollIndicatorDown = 2131296661;
+    public static int scrollIndicatorUp = 2131296662;
+    public static int scrollView = 2131296663;
+    public static int search_button = 2131296667;
+    public static int search_close_btn = 2131296668;
+    public static int search_edit_frame = 2131296669;
+    public static int search_go_btn = 2131296670;
+    public static int search_mag_icon = 2131296671;
+    public static int search_plate = 2131296672;
+    public static int search_src_text = 2131296673;
+    public static int search_voice_btn = 2131296674;
+    public static int shortcut = 2131296677;
+    public static int spacer = 2131296690;
+    public static int split_action_bar = 2131296694;
+    public static int submenuarrow = 2131296713;
+    public static int submit_area = 2131296714;
+    public static int textSpacerNoButtons = 2131296734;
+    public static int textSpacerNoTitle = 2131296735;
+    public static int title = 2131296749;
+    public static int titleDividerNoCustom = 2131296750;
+    public static int title_template = 2131296751;
+    public static int topPanel = 2131296757;
+}

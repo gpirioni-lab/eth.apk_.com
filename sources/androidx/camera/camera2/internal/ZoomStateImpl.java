@@ -1,0 +1,56 @@
+package androidx.camera.camera2.internal;
+
+import androidx.camera.core.ZoomState;
+
+class ZoomStateImpl implements ZoomState {
+    private float mLinearZoom;
+    private final float mMaxZoomRatio;
+    private final float mMinZoomRatio;
+    private float mZoomRatio;
+
+    ZoomStateImpl(float f, float f2) {
+        this.mMaxZoomRatio = f;
+        this.mMinZoomRatio = f2;
+    }
+
+    /* access modifiers changed from: package-private */
+    public void setZoomRatio(float f) {
+        if (f > this.mMaxZoomRatio || f < this.mMinZoomRatio) {
+            throw new IllegalArgumentException("Requested zoomRatio " + f + " is not within valid range [" + this.mMinZoomRatio + " , " + this.mMaxZoomRatio + "]");
+        }
+        this.mZoomRatio = f;
+        this.mLinearZoom = getPercentageByRatio(f);
+    }
+
+    public float getZoomRatio() {
+        return this.mZoomRatio;
+    }
+
+    public float getMaxZoomRatio() {
+        return this.mMaxZoomRatio;
+    }
+
+    public float getMinZoomRatio() {
+        return this.mMinZoomRatio;
+    }
+
+    public float getLinearZoom() {
+        return this.mLinearZoom;
+    }
+
+    private float getPercentageByRatio(float f) {
+        float f2 = this.mMaxZoomRatio;
+        float f3 = this.mMinZoomRatio;
+        if (f2 == f3) {
+            return 0.0f;
+        }
+        if (f == f2) {
+            return 1.0f;
+        }
+        if (f == f3) {
+            return 0.0f;
+        }
+        float f4 = 1.0f / f3;
+        return ((1.0f / f) - f4) / ((1.0f / f2) - f4);
+    }
+}

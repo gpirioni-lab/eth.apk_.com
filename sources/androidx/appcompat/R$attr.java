@@ -1,0 +1,42 @@
+package androidx.appcompat;
+
+public abstract class R$attr {
+    public static int actionBarPopupTheme = 2130968579;
+    public static int actionBarSize = 2130968580;
+    public static int actionBarStyle = 2130968582;
+    public static int actionBarTheme = 2130968586;
+    public static int actionBarWidgetTheme = 2130968587;
+    public static int actionModePopupWindowStyle = 2130968601;
+    public static int actionModeStyle = 2130968605;
+    public static int actionOverflowButtonStyle = 2130968608;
+    public static int actionOverflowMenuStyle = 2130968609;
+    public static int alertDialogCenterButtons = 2130968618;
+    public static int alertDialogStyle = 2130968619;
+    public static int alertDialogTheme = 2130968620;
+    public static int autoCompleteTextViewStyle = 2130968633;
+    public static int buttonStyle = 2130968704;
+    public static int checkboxStyle = 2130968720;
+    public static int checkedTextViewStyle = 2130968727;
+    public static int colorAccent = 2130968764;
+    public static int colorButtonNormal = 2130968766;
+    public static int colorControlActivated = 2130968767;
+    public static int colorControlHighlight = 2130968768;
+    public static int colorControlNormal = 2130968769;
+    public static int colorSwitchThumbNormal = 2130968785;
+    public static int dialogTheme = 2130968854;
+    public static int dropDownListViewStyle = 2130968876;
+    public static int editTextStyle = 2130968881;
+    public static int imageButtonStyle = 2130969016;
+    public static int listMenuViewStyle = 2130969131;
+    public static int listPopupWindowStyle = 2130969132;
+    public static int panelMenuListTheme = 2130969315;
+    public static int radioButtonStyle = 2130969355;
+    public static int ratingBarStyle = 2130969357;
+    public static int searchViewStyle = 2130969397;
+    public static int seekBarStyle = 2130969398;
+    public static int spinnerStyle = 2130969427;
+    public static int switchStyle = 2130969462;
+    public static int textColorSearchUrl = 2130969520;
+    public static int toolbarNavigationButtonStyle = 2130969554;
+    public static int toolbarStyle = 2130969555;
+}
